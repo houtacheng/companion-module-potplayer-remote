@@ -3,3 +3,4 @@ dist/
 pkg/
 *.tgz
 !docs/downloads/*.tgz
+.yarn/install-state.gz
