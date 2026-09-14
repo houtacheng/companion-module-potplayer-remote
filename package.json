@@ -17,7 +17,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/houtacheng/companion-satellite-mobile.git"
+    "url": "git+https://github.com/houtacheng/companion-module-potplayer-remote.git"
   },
   "engines": {
     "node": "^22.20",

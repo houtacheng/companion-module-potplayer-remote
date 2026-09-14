@@ -7,8 +7,8 @@
 	"description": "Control PotPlayer for Windows through Companion Bridge and receive live playback status",
 	"version": "0.3.0",
 	"license": "MIT",
-	"repository": "git+https://github.com/houtacheng/companion-satellite-mobile.git",
-	"bugs": "https://github.com/houtacheng/companion-satellite-mobile/issues",
+	"repository": "git+https://github.com/houtacheng/companion-module-potplayer-remote.git",
+	"bugs": "https://github.com/houtacheng/companion-module-potplayer-remote/issues",
 	"maintainers": [
 		{
 			"name": "Kongshan"
