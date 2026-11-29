@@ -37,6 +37,7 @@ export default class ModuleInstance extends InstanceBase<ModuleSchema> {
 	authenticated = false
 	mediaFiles: MediaFile[] = []
 	mediaFolder = ''
+	playerWindows: { id: string; title: string }[] = []
 
 	private socket?: WebSocket
 	private reconnectTimer?: NodeJS.Timeout
@@ -227,6 +228,13 @@ export default class ModuleInstance extends InstanceBase<ModuleSchema> {
 	}
 
 	private applyState(state: PotPlayerPlaybackState): void {
+		const players = Array.isArray(state.players)
+			? state.players.filter((player) => player && typeof player.id === 'string' && typeof player.title === 'string')
+			: []
+		if (JSON.stringify(players) !== JSON.stringify(this.playerWindows)) {
+			this.playerWindows = players
+			this.updateActions()
+		}
 		this.state = { ...EmptyState, ...state }
 		this.publishState()
 		this.checkAllFeedbacks()

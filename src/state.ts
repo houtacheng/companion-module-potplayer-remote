@@ -1,4 +1,5 @@
 export type PotPlayerPlaybackState = {
+	players?: { id: string; title: string }[]
 	playback: 'playing' | 'paused' | 'idle'
 	paused: boolean
 	idle: boolean

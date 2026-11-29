@@ -1,6 +1,7 @@
 import type ModuleInstance from './main.js'
 
 export type ActionsSchema = {
+	select_player: { options: { playerId: string } }
 	play_segment: { options: { path: string; segment: number } }
 	segment_transport: { options: { operation: string } }
 	segment_loop: { options: { enabled: boolean } }
@@ -36,6 +37,22 @@ export type ActionsSchema = {
 
 export function UpdateActions(self: ModuleInstance): void {
 	self.setActionDefinitions({
+		select_player: {
+			name: '選擇 PotPlayer 視窗',
+			options: [
+				{
+					id: 'playerId',
+					type: 'dropdown',
+					label: '播放器',
+					default: '',
+					choices: [
+						{ id: '', label: '自動選擇' },
+						...self.playerWindows.map((player) => ({ id: player.id, label: player.title || player.id })),
+					],
+				},
+			],
+			callback: async ({ options }) => self.sendCommand('select_player', { playerId: options.playerId }),
+		},
 		play_segment: {
 			name: '播放指定檔案的 CUE 段落',
 			options: [
