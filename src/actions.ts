@@ -1,6 +1,9 @@
 import type ModuleInstance from './main.js'
 
 export type ActionsSchema = {
+	play_segment: { options: { path: string; segment: number } }
+	segment_transport: { options: { operation: string } }
+	segment_loop: { options: { enabled: boolean } }
 	play_media_file: { options: { path: string; startFromBeginning: boolean } }
 	refresh_library: { options: Record<string, never> }
 	transport: { options: { operation: string } }
@@ -33,6 +36,46 @@ export type ActionsSchema = {
 
 export function UpdateActions(self: ModuleInstance): void {
 	self.setActionDefinitions({
+		play_segment: {
+			name: '播放指定檔案的 CUE 段落',
+			options: [
+				{
+					id: 'path',
+					type: 'dropdown',
+					label: '媒體檔案',
+					default: '',
+					choices: [
+						{ id: '', label: '請選擇媒體檔案' },
+						...self.mediaFiles.map((file) => ({ id: file.path, label: file.label })),
+					],
+				},
+				{ id: 'segment', type: 'number', label: '段落編號', default: 1, min: 1, max: 2147483647 },
+			],
+			callback: async ({ options }) =>
+				self.sendCommand('play_segment', { url: options.path, segment: options.segment }),
+		},
+		segment_transport: {
+			name: 'CUE 段落控制',
+			options: [
+				{
+					id: 'operation',
+					type: 'dropdown',
+					label: '操作',
+					default: 'segment_resume',
+					choices: [
+						{ id: 'segment_resume', label: '播放／繼續段落' },
+						{ id: 'segment_pause', label: '暫停段落' },
+						{ id: 'segment_exit', label: '切回檔案模式' },
+					],
+				},
+			],
+			callback: async ({ options }) => self.sendCommand(options.operation),
+		},
+		segment_loop: {
+			name: 'CUE 段落循環',
+			options: [{ id: 'enabled', type: 'checkbox', label: '循環目前段落', default: true }],
+			callback: async ({ options }) => self.sendCommand('segment_loop', { enabled: options.enabled }),
+		},
 		play_media_file: {
 			name: '從媒體資料夾選擇檔案播放',
 			options: [
